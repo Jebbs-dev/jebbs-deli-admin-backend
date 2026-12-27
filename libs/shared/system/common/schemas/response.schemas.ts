@@ -64,6 +64,36 @@ export const ordersCountResponseSchema = z.object({
 
 export class OrdersCountResponseDto extends createZodDto(ordersCountResponseSchema) {}
 
+export const orderQuoteResponseSchema = z.object({
+  storeId: z.string(),
+  fulfillmentType: z.string(),
+  items: z.array(
+    z.object({
+      productId: z.string(),
+      name: z.string(),
+      unitPrice: z.number(),
+      quantity: z.number(),
+      lineTotal: z.number(),
+    }),
+  ),
+  subTotal: z.number(),
+  serviceFee: z.number(),
+  deliveryFee: z.number(),
+  bagFee: z.number(),
+  surgeFee: z.number(),
+  totalPrice: z.number(),
+  charges: z.array(
+    z.object({
+      type: z.string(),
+      amount: z.number(),
+      beneficiary: z.string(),
+      commissionable: z.boolean(),
+    }),
+  ),
+});
+
+export class OrderQuoteResponseDto extends createZodDto(orderQuoteResponseSchema) {}
+
 export const paymentInitResponseSchema = z.object({
   payment: recordSchema,
   authorization_url: z.string(),

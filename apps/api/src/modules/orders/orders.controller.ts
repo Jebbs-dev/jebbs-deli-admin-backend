@@ -38,6 +38,7 @@ import { GetOrdersCountByStoreQuery } from './query/get-orders-count-by-store';
 import { OrderAccessService } from './services/order-access.service';
 import { OrderStatus } from '@generated/prisma/client';
 import {
+  OrderQuoteResponseDto,
   OrdersCountResponseDto,
   PaginatedOrdersResponseDto,
   RecordResponseDto,
@@ -87,7 +88,7 @@ export class OrdersController {
   @ZodResponse({
     status: 200,
     description: 'Quotes fees for a cart without creating an order',
-    type: RecordResponseDto,
+    type: OrderQuoteResponseDto,
   })
   async quote(@Body() dto: QuoteOrderDto) {
     return this.commandBus.execute(

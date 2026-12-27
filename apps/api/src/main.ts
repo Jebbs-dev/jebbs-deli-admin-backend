@@ -25,6 +25,10 @@ async function bootstrap() {
 
   app.use(cookieParser());
   app.set('trust proxy', 1);
+  // JSON cannot encode BigInt (Paystack ids); they are well within Number's safe range.
+  app.set('json replacer', (_key: string, value: unknown) =>
+    typeof value === 'bigint' ? Number(value) : value,
+  );
 
   app.enableCors({
     origin: [
